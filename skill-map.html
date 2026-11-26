@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>스킬 배선도 · 서윤호</title><meta name="description" content="연구·개발 작업을 Claude Code 위에서 어떻게 자동화해 두었는지 보여주는 스킬 배선도. 요청이 훅과 2층 자동화, 1층 도구를 거쳐 외부 도구에 닿는 경로를 작업별로 점등합니다."><meta name="theme-color" content="#f5f3e9"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="스킬 배선도 · 서윤호"><meta property="og:description" content="Claude Code 스킬 70개가 어디서 왔고 어떤 순서로 호출되는지 한 장에 정리한 배선도."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261026-framework"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>스킬 배선도 · 서윤호</title><meta name="description" content="연구·개발 작업을 Claude Code 위에서 어떻게 자동화해 두었는지 보여주는 스킬 배선도. 요청이 훅과 2층 자동화, 1층 도구를 거쳐 외부 도구에 닿는 경로를 작업별로 점등합니다."><meta name="theme-color" content="#f5f3e9"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="스킬 배선도 · 서윤호"><meta property="og:description" content="Claude Code 스킬 71개가 어디서 왔고 어떤 순서로 호출되는지 한 장에 정리한 배선도."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261026-framework"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* 스킬 배선도 페이지 전용. 사이트 토큰(--paper·--ink·--green·--muted·--line·--mint)에 4열 색을 더한다. */
 .sm{--surface:#fcfbf3;--line-soft:#e6ebdf;--amber:#9a5a26;--amber-tint:#f5e8db;--teal:#2a6f7c;--teal-tint:#dcecee;--slate:#5f6b62;--slate-tint:#e8ede0;--off:#a3374a;--f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--navy:var(--green);--navy-tint:var(--mint);display:flex;flex-direction:column;gap:56px;padding:48px max(6%,calc((100% - 1220px)/2)) 72px;font-family:'DM Sans','Noto Sans KR',sans-serif;font-size:16px;line-height:1.7}
@@ -115,13 +115,13 @@
   <p class="section-kicker">TOOLING / CLAUDE CODE WORKFLOW</p>
   <h1>스킬 배선도</h1>
   <p class="lede">연구와 개발 작업을 Claude Code 위에서 어떻게 자동화해 두었는지 한 장에 정리했습니다. 설치한 스킬이 어디서 왔고, 요청 한 줄이 어떤 훅을 거쳐 어느 스킬로 들어가 어떤 도구를 부르는지 보여 줍니다. 아래 작업을 고르면 그 경로만 점등됩니다.</p>
-  <span class="eyebrow">~/.claude · ~/.codex 실측 · 2026-11-10 기준</span>
+  <span class="eyebrow">~/.claude · ~/.codex 실측 · 2026-11-26 기준</span>
   <div class="stats">
-    <div class="stat"><b>70</b><span>Claude 등록 스킬</span></div>
+    <div class="stat"><b>71</b><span>Claude 등록 스킬</span></div>
     <div class="stat"><b>67</b><span>Codex 등록 스킬</span></div>
     <div class="stat"><b>10</b><span>켜진 플러그인 (꺼짐 17)</span></div>
     <div class="stat"><b>9</b><span>2층 자동화</span></div>
-    <div class="stat"><b>14</b><span>1층 도구 묶음</span></div>
+    <div class="stat"><b>15</b><span>1층 도구 묶음</span></div>
     <div class="stat"><b>71</b><span>꺼 둔 스킬 (gstack 42 + 보관 29)</span></div>
     <div class="stat warn"><b>1</b><span>작동 안 하는 연결 (research-pipeline 위임)</span></div>
   </div>
@@ -192,7 +192,7 @@
       <span class="ph-name">analysis</span>
       <span class="ph-d">통계 설계와 실행, 그림·표 제작</span>
       <ul>
-        <li>analysis-plan</li>
+        <li>analysis-plan <em>검정 선택표</em></li>
         <li>analysis-execution
           <ul><li><span class="par">∥</span> analysis-hypothesis <em>가설별</em></li></ul>
         </li>
@@ -263,12 +263,12 @@
         <tr>
           <td><b>공유 스킬 링크</b><div class="p">~/.local/share/agent-skills → Claude · Codex 심볼릭 링크</div></td>
           <td><span class="st on">켜짐</span></td><td class="num">45</td>
-          <td><div class="names">research-pipeline 계열 39개 (위 트리) · archify · paper_sum · zotero-mcp-code · research-askback · hallmark 2.0.0 · remotion-best-practices 4.0.539</div><div class="p">45는 Claude 링크 수입니다. Codex는 총 66개 링크. Remotion은 11개 하위 REFERENCE를 포함한 등록 스킬 1개입니다.</div></td>
+          <td><div class="names">research-pipeline 계열 39개 (위 트리) · archify · paper_sum · zotero-mcp-code · research-askback · hallmark 2.0.0 · remotion-best-practices 4.0.539</div><div class="p">45는 Claude 링크 수입니다. Codex는 총 66개 링크. Remotion은 11개 하위 REFERENCE를 포함한 등록 스킬 1개입니다. analysis-plan에는 2026-11-25 검정 선택표(references/test-selection.md)를 붙였습니다.</div></td>
         </tr>
         <tr>
           <td><b>기존 개인 스킬 폴더</b><div class="p">~/.claude/skills/&lt;이름&gt;</div></td>
-          <td><span class="st on">켜짐</span></td><td class="num">4</td>
-          <td><div class="names">lab-deck · deident · arena · research-proposal</div><div class="p">research-proposal은 2026-11-21에 만든 연구 계획서 스킬 트리입니다(길잡이 1개 + 단계 파일 7개 + 양식 스크립트, 등록 스킬 1개). arena는 2026-11-19 github.com/Jakeschincariol/arena-skill에서 폴더 복사로 설치했습니다(v1.0.0, MIT, 테스트 27개 통과). 플러그인이 아니라 /arena로 호출됩니다.</div></td>
+          <td><span class="st on">켜짐</span></td><td class="num">5</td>
+          <td><div class="names">lab-deck · deident · arena · research-proposal · mole-manager</div><div class="p">mole-manager는 2026-11-26에 만든 Mac 진단·정리 스킬입니다(길잡이 1개 + 명령 참고 문서 1개 + 요약 스크립트, 등록 스킬 1개. Mole CLI mo 1.74.0은 Homebrew로 따로 설치돼 있습니다). research-proposal은 2026-11-21에 만든 연구 계획서 스킬 트리입니다(길잡이 1개 + 단계 파일 7개 + 양식 스크립트, 등록 스킬 1개). arena는 2026-11-19 github.com/Jakeschincariol/arena-skill에서 폴더 복사로 설치했습니다(v1.0.0, MIT, 테스트 27개 통과). 플러그인이 아니라 /arena로 호출됩니다.</div></td>
         </tr>
         <tr>
           <td><b>im-not-ai 한국어 윤문</b><div class="p">플랫폼별 공식 복사 설치</div></td>
@@ -342,7 +342,7 @@
 
 <div class="sources">
   <span>근거: ~/.claude/CLAUDE.md「스킬 구조: 1층 도구 / 2층 자동화」(2026-11-10 MCP 4개 반영), ~/.claude.json, ~/.claude/settings.json, installed_plugins.json, 각 SKILL.md, 플러그인 hooks.json.</span>
-  <span>2026-11-21 재집계: research-proposal 추가로 Claude 70 = 링크 45 + 폴더 25, Codex 67 = 링크 66 + 폴더 1 (숨김·synced 폴더 제외). 전용 에이전트·MCP·앱은 스킬 수에 포함하지 않습니다.</span>
+  <span>2026-11-26 재집계: Claude 71 = agent-skills 링크 45 + 폴더 26, Codex 67 = 링크 66 + 폴더 1 (그 밖의 링크와 숨김·synced 폴더 제외). 늘어난 1개는 mole-manager 폴더이고 Codex에는 넣지 않았습니다. 전용 에이전트·MCP·앱은 스킬 수에 포함하지 않습니다.</span>
 </div>
 </main>
 <footer><a class="brand" href="index.html#home"><span class="brand-icon">y.</span> 서윤호</a><span>데이터에서 현장으로. © 2026 Yunho Seo</span><a href="index.html#home">포트폴리오로 ↑</a></footer>
@@ -358,7 +358,7 @@ const NODES = {
   ]},
   a:{eyebrow:"2층", title:"일 단위 자동화", items:[
     {id:"a_research", nm:"insane-research", role:"주제 리서치", src:"gptaku-plugins/insane-research 2.11.0", when:"\"리서치해줘\", \"비교 분석\", \"동향\"", desc:"멀티에이전트 딥리서치. 질문을 쪼개 여러 출처를 모으고 주장별로 확인해 보고서를 만듭니다. 하위: insane-research-main, -query(쿼리 빌더), -refs(레퍼런스 이미지 수집)."},
-    {id:"a_pipeline", nm:"research-pipeline", role:"논문 집필", warn:"위임 깨짐", src:"~/.local/share/agent-skills/research-pipeline", when:"가설 설계부터 투고까지 전 과정", desc:"4단계(hypothesis-design · analysis · writing · review-submission)를 차례로 맡기는 오케스트레이터입니다. 위임 대상 하위 에이전트 7종이 정의돼 있지 않아 오케스트레이터 실행은 막혀 있고, 지금은 단계 스킬을 직접 부르는 방식으로만 쓸 수 있습니다. 아래 트리 참조."},
+    {id:"a_pipeline", nm:"research-pipeline", role:"논문 집필", warn:"위임 깨짐", src:"~/.local/share/agent-skills/research-pipeline", when:"가설 설계부터 투고까지 전 과정", desc:"4단계(hypothesis-design · analysis · writing · review-submission)를 차례로 맡기는 오케스트레이터입니다. 위임 대상 하위 에이전트 7종이 정의돼 있지 않아 오케스트레이터 실행은 막혀 있고, 지금은 단계 스킬을 직접 부르는 방식으로만 쓸 수 있습니다. 방법·집단 비교의 검정은 analysis-plan의 검정 선택표(11/25 추가)에서 고릅니다. 아래 트리 참조."},
     {id:"a_proposal", nm:"research-proposal", role:"연구 계획서", ok:"11/21 신규 · 양식 채우기 확인", src:"~/.claude/skills/research-proposal", when:"\"연구 계획서\", \"과제 신청서\", \"proposal 써줘\"", desc:"학위논문 계획서, 연구과제 신청서, 장학·펀딩 신청서를 본인 연구든 다른 사람의 연구든 분야와 무관하게 씁니다. 길잡이 SKILL.md 1개가 stages/ 7단계(인터뷰 → 문제 정의 → 선행연구·공백 → 방법·타당성 → 일정·기대효과 → 양식 조립 → 점검)를 그 단계에 들어갈 때만 읽습니다. 연구자가 준 사실만 쓰고, 모르는 일정·금액·인용은 비워 두고 묻습니다. 줄 칸 HWPX 양식은 scripts/hwpx_form.py로 한 행에 한 줄씩 채웁니다(경기대 학위논문 계획서 양식에서 렌더 확인). 다른 사람의 실제 연구로 전 단계를 돌려 본 적은 아직 없습니다."},
     {id:"a_papersum", nm:"paper_sum", role:"논문 요약", src:"~/.local/share/agent-skills/paper_sum", when:"논문 파일·텍스트가 주어질 때", desc:"산업공학 논문을 정해진 항목에 따라 한국어로 요약 정리합니다."},
     {id:"a_labdeck", nm:"lab-deck", role:"발표자료", src:"~/.claude/skills/lab-deck", when:"\"발표자료\", \"덱\", \"ppt 고쳐줘\", \"미리보기\"", desc:"SOS Lab 덱의 생성·수정·미리보기·버전 저장. 대시 금지, 남색 굵게 강조 하나, 글 위주 장은 글머리표형, 렌더 확인 최소 1회, '반영해줘' 시 다음 v 번호로 저장."},
@@ -380,6 +380,7 @@ const NODES = {
     {id:"t_viz", nm:"archify · dataviz", role:"다이어그램 · 차트", src:"agent-skills/archify · 내장 dataviz", when:"구조도, 흐름도, 차트, 대시보드", desc:"archify는 아키텍처·시퀀스·데이터 흐름도를 HTML+SVG로 만듭니다. dataviz는 차트 색·마크·배치 원칙입니다."},
     {id:"t_safety", nm:"cso · careful · freeze · guard", role:"보안 · 안전", src:"gstack", when:"보안 감사, 위험 명령 전", desc:"/cso 보안 감사. /careful은 rm -rf·reset --hard·force-push 경고, /freeze는 편집 폴더 제한, /guard는 둘을 합친 것, /unfreeze로 해제."},
     {"id":"t_arena","nm":"arena","role":"경쟁 토너먼트로 최선의 답 선택","ok":"11/19 설치 · plan 확인","src":"~/.claude/skills/arena (Jakeschincariol/arena-skill v1.0.0)","when":"/arena, 답이 마음에 안 들어 \"다시 해줘\"를 반복할 때","desc":"같은 작업을 서로 다른 전략 카드를 가진 서브에이전트 N명(기본 100, --quick 16)에게 맡기고, 서로 공격·방어·수정한 뒤 판정관이 루브릭으로 채점하는 단판 토너먼트를 돌려 답 하나를 남깁니다. 모든 작업은 현재 폴더의 .arena/ 안에서만 하며 프로젝트 파일은 건드리지 않습니다. 100명 기준 서브에이전트 호출 약 595회라 처음에는 --quick(91회)을 권합니다. 이 세션에서는 plan 명령과 저장소 테스트만 확인했고 실제 토너먼트는 아직 돌려 보지 않았습니다."},
+    {"id":"t_mole","nm":"mole-manager","role":"Mac 진단 · 정리","ok":"11/26 신규 · 읽기 명령 확인","src":"~/.claude/skills/mole-manager · Mole CLI mo 1.74.0 (Homebrew)","when":"\"맥 정리해줘\", \"용량 뭐가 차지해\", \"맥이 느려\", \"앱 지워줘\"","desc":"Mole(mo) CLI로 이 Mac의 상태를 읽고, 무엇이 지워지는지 미리 보여 준 뒤 결정을 사용자에게 넘깁니다. 터미널 없이 실행한 mo clean과 mo optimize는 확인 질문 없이 시작하고 지운 것을 되돌릴 수 없어서, 읽기 → --dry-run 미리보기 → 동의 → 실행 순서를 지킵니다. 앱 삭제 실행과 purge·설치 파일 선택은 명령만 건네고 사용자 터미널에서 합니다. purge는 폴더 이름으로 후보를 골라 자료 폴더가 섞일 수 있으므로 --yes를 쓰지 않습니다. scripts/mole_brief.py가 status · disk · apps · history · purge · installer · cleanlist 출력을 한국어 요약으로 바꿉니다. 읽기 전용 명령과 미리보기만 실행해 확인했고 실제 삭제는 아직 돌려 보지 않았습니다."},
     {"id":"t_hallmark","nm":"hallmark","role":"새 웹사이트 · 페이지 설계","ok":"2.0.0 · 설치","src":"~/.local/share/agent-skills/hallmark → Claude · Codex 링크","when":"새 웹 디자인, 또는 Hallmark를 명시한 redesign·audit","desc":"레이아웃·타이포·색·콘텐츠 위계를 정하고 브라우저 렌더와 sloplint로 점검합니다. 기존 디자인 수정에는 자동 적용하지 않으며, 사용자가 Hallmark를 명시할 때만 redesign·audit로 진입합니다. 기존 gstack 디자인 흐름과 용도를 나눕니다."},
     {"id":"t_remotion","nm":"remotion-best-practices","role":"React 영상 제작 · Studio 미리보기","ok":"4.0.539 · 설치","src":"~/.local/share/agent-skills/remotion-best-practices → Claude · Codex 링크","when":"Remotion 영상·자막·지도·렌더 작업","desc":"등록 스킬 1개가 제작·마크업·지도·멀티미디어·상호작용·Studio·렌더·자막·SaaS·문서·업그레이드의 11개 하위 REFERENCE로 연결됩니다. 영상 요청은 프로젝트 준비 후 Studio 미리보기부터 열고, MP4 내보내기 등 명시 요청이 있을 때 렌더합니다. 실제 프로젝트 의존성 설치는 제작 시 진행합니다."}
   ], extra:["pumasi (병렬 코딩 · codex와 겹침)","gstack-upgrade"]},
@@ -401,7 +402,7 @@ const NODES = {
 };
 
 const EDGES = [
-  ["h_claudemd","a_humanize"],["h_claudemd","t_hallmark"],["h_claudemd","t_arena"],["h_claudemd","t_remotion"],["h_claudemd","x_supermemory"],
+  ["h_claudemd","a_humanize"],["h_claudemd","t_hallmark"],["h_claudemd","t_arena"],["h_claudemd","t_mole"],["h_claudemd","t_remotion"],["h_claudemd","x_supermemory"],
   ["h_claudemd","x_openalex"],["h_claudemd","x_arxiv"],["h_claudemd","x_duckdb"],["h_claudemd","x_kordoc"],
   ["t_hallmark","x_browser"],["t_remotion","x_browser"],
   ["h_claudemd","a_research"],["h_claudemd","a_pipeline"],["h_claudemd","a_papersum"],["h_claudemd","a_labdeck"],["h_claudemd","a_gstackflow"],["h_claudemd","a_design"],["h_claudemd","a_askback"],["h_claudemd","a_proposal"],
@@ -432,7 +433,7 @@ const TASKS = [
   {"id":"skales","label":"Skales 독립 앱","tag":"외부","trig":"Skales 앱에서 작업을 시작할 때","note":"설치 검증 완료. 아직 앱을 실행하지 않아 AI 제공자·OS 권한 설정이 남아 있습니다.","nodes":["x_skales"],"steps":[["직접 실행","/Applications/Skales.app을 실행합니다. Claude·Codex의 MCP 자동 호출선은 없습니다."],["초기 설정","앱에서 AI 제공자와 계정을 정하고 작업에 필요한 OS 권한을 선택합니다."]]},
   {id:"paper", label:"논문 집필", tag:"2층", note:"현재 research-pipeline 오케스트레이터는 하위 에이전트 7종이 정의돼 있지 않아 위임 단계가 막혀 있습니다. 아래 단계 스킬을 직접 부르는 방식으로 씁니다.", trig:"가설부터 투고까지, 또는 \"Methods 써줘\"처럼 단계만", nodes:["h_claudemd","a_pipeline","t_zotero","t_office","t_viz","x_zotero","x_liner"], steps:[
     ["hypothesis-design","hypothesis-plan으로 공개 데이터와 가설 후보를 찾고, eda(분포·상관·생존 병렬 → eda-report)로 확인한 뒤 hypothesis-validation으로 문헌 근거를 검토합니다."],
-    ["analysis","analysis-plan으로 통계 방법을 정하고 analysis-execution이 가설별 analysis-hypothesis를 병렬 실행합니다. figure-table이 그림·표·캡션을 만듭니다(dataviz 원칙)."],
+    ["analysis","analysis-plan으로 통계 방법을 정합니다. 방법·집단 비교는 독립 단위와 n을 먼저 적고 검정 선택표에서 검정을 고릅니다. analysis-execution이 가설별 analysis-hypothesis를 병렬 실행하고, figure-table이 그림·표·캡션을 만듭니다(dataviz 원칙)."],
     ["writing","intro → methods → results → discussion → conclusion → abstract 순으로 manuscript/ 아래 Markdown 초안을 씁니다."],
     ["review-submission","peer-review(domain·stats·novelty 병렬 → review-report), reference-management(단계 스킬은 WebSearch로 섹션별 문헌을 찾고, 내 라이브러리는 zotero-mcp-code로 검색 → citation-manage), submission(select-journal → formatting-guideline → formatting-check). 투고용 원고 변환은 docx."]
   ]},
@@ -480,6 +481,7 @@ const TASKS = [
     ["저장","기존 파일을 버전 증가 없이 덮어쓰지 않습니다."]
   ]},
   {id:"arena", label:"답변 토너먼트 (/arena)", tag:"1층", trig:"\"답이 별로야, 다시 해줘\", /arena --quick <작업>", note:"설치와 plan 명령만 확인했고 실제 토너먼트 실행은 아직 하지 않았습니다. 서브에이전트 호출이 많아 처음에는 --quick을 권합니다.", nodes:["h_claudemd","t_arena"], steps:[["크기 확인","/arena plan으로 라운드 수와 서브에이전트 호출 수를 먼저 확인합니다(100명 595회, --quick 91회)."],["작업 파일","대화에서 안 보이는 맥락까지 .arena/task.md에 독립적으로 적고, 거절된 답이 있으면 baseline.md로 둡니다."],["토너먼트","각자 풀이 → 서로 공격 → 방어·수정 → 판정을 라운드마다 반복해 한 명만 남깁니다."],["결과","우승 답과 이긴 이유, 거절된 답과의 최종 비교를 보고합니다. 프로젝트 파일은 자동으로 바꾸지 않습니다."]]},
+  {id:"mole", label:"Mac 진단 · 정리", tag:"1층", trig:"\"맥 정리해줘\", \"용량 뭐가 차지해\", \"맥이 느려\", \"앱 지워줘\"", note:"읽기 전용 명령과 미리보기까지만 확인했고 실제 삭제는 아직 실행하지 않았습니다. 지우는 명령은 동의를 받은 뒤에만 칩니다.", nodes:["h_claudemd","t_mole"], steps:[["읽기","mole_brief.py status · disk로 건강 점수, 메모리 압력, 디스크와 큰 항목을 먼저 봅니다. 여유 공간이 충분하면 정리가 필요 없다고 말합니다."],["미리보기","mo clean --dry-run, mo optimize --dry-run, mole_brief.py purge로 무엇이 바뀌는지 확인하고, 후회할 가능성이 낮은 순서로 묶어 요약합니다."],["동의 후 실행","동의를 받은 범위만 실행합니다. 앱 삭제 실행, purge·설치 파일 선택, 관리자 암호가 필요한 단계는 명령을 건네고 사용자 터미널에서 합니다."],["보고","mole_brief.py history로 지워진 양과 건너뛴 것을 확인해 보고합니다. Mole이 건너뛴 것을 손으로 지우지 않습니다."]]},
   {id:"read", label:"링크 · 사이트 읽기", tag:"1층", trig:"URL을 주거나 레딧·유튜브·네이버 등 지정", nodes:["h_gptaku","t_search","x_browser"], steps:[
     ["gptaku-core 라우터","특정 URL·플랫폼 신호면 insane-search를 지정합니다. WebFetch가 실패하면 fetch_fallback 훅이 다시 안내합니다."],
     ["insane-search","사이트 WAF 프로필에 따라 yt-dlp → Jina Reader → 공개 API → curl_cffi → 모바일 URL → Playwright 실제 Chrome 순으로 시도합니다."]
