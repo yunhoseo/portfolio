@@ -121,7 +121,7 @@
     <div class="stat"><b>68</b><span>Codex 등록 스킬</span></div>
     <div class="stat"><b>11</b><span>켜진 플러그인 (꺼짐 17)</span></div>
     <div class="stat"><b>10</b><span>2층 자동화</span></div>
-    <div class="stat"><b>15</b><span>1층 도구 묶음</span></div>
+    <div class="stat"><b>16</b><span>1층 도구 묶음</span></div>
     <div class="stat"><b>71</b><span>꺼 둔 스킬 (gstack 42 + 보관 29)</span></div>
     <div class="stat warn"><b>1</b><span>작동 안 하는 연결 (research-pipeline 위임)</span></div>
   </div>
@@ -137,7 +137,7 @@
     <div class="k-h"><span class="n">2 · 훅</span><span class="t">라우터가 신호를 붙임</span><span class="d">gptaku-core가 스킬 이름을, fablize가 검증 팩을 프롬프트에 덧붙임</span></div>
     <div class="k-a"><span class="n">3 · 2층</span><span class="t">일 단위 자동화</span><span class="d">CLAUDE.md 규칙: 2층에 해당하면 2층 스킬부터 연다</span></div>
     <div class="k-t"><span class="n">4 · 1층</span><span class="t">능력 단위 도구</span><span class="d">2층이 필요한 1층을 불러 쓴다. 단순 일은 1층만 바로 연다</span></div>
-    <div class="k-x"><span class="n">5 · 외부</span><span class="t">MCP · 앱 · CLI</span><span class="d">liner, Zotero, PowerPoint, Codex, Antigravity, 브라우저, 키 볼트, Supermemory, OpenAlex, arXiv, DuckDB, kordoc · 독립 앱 Skales</span></div>
+    <div class="k-x"><span class="n">5 · 외부</span><span class="t">MCP · 앱 · CLI</span><span class="d">liner, Zotero, PowerPoint, Codex, Antigravity, 브라우저, Handlus 앱, 키 볼트, Supermemory, OpenAlex, arXiv, DuckDB, kordoc · 독립 앱 Skales</span></div>
   </div>
 </section>
 
@@ -298,7 +298,7 @@
         <tr>
           <td><b>기타 플러그인</b><div class="p">~/.claude/plugins/cache</div></td>
           <td><span class="st on">켜짐</span></td><td class="num">3</td>
-          <td><div class="names">fablize (검증 하네스) · codex (Codex CLI 위임) · handlus (내 브라우저·컴퓨터 프로그램 조작)</div><div class="p">handlus는 2026-12-02 집계에서 켜진 것을 확인해 개수에만 반영했습니다. 배선도 칸과 작업 경로에는 아직 넣지 않았습니다.</div></td>
+          <td><div class="names">fablize (검증 하네스) · codex (Codex CLI 위임) · handlus (내 브라우저·컴퓨터 프로그램 조작)</div><div class="p">handlus 0.7.3은 2026-12-01에 설치했습니다. 스킬 3개(handlus-browser · handlus-computer · recording-chrome-fake-cursor)와 handlus MCP 도구(~/.claude.json, user 범위)를 씁니다.</div></td>
         </tr>
         <tr>
           <td><b>꺼 둔 플러그인</b><div class="p">settings.json enabledPlugins = false</div></td>
@@ -382,6 +382,7 @@ const NODES = {
     {id:"t_safety", nm:"cso · careful · freeze · guard", role:"보안 · 안전", src:"gstack", when:"보안 감사, 위험 명령 전", desc:"/cso 보안 감사. /careful은 rm -rf·reset --hard·force-push 경고, /freeze는 편집 폴더 제한, /guard는 둘을 합친 것, /unfreeze로 해제."},
     {"id":"t_arena","nm":"arena","role":"경쟁 토너먼트로 최선의 답 선택","ok":"11/19 설치 · plan 확인","src":"~/.claude/skills/arena (Jakeschincariol/arena-skill v1.0.0)","when":"/arena, 답이 마음에 안 들어 \"다시 해줘\"를 반복할 때","desc":"같은 작업을 서로 다른 전략 카드를 가진 서브에이전트 N명(기본 100, --quick 16)에게 맡기고, 서로 공격·방어·수정한 뒤 판정관이 루브릭으로 채점하는 단판 토너먼트를 돌려 답 하나를 남깁니다. 모든 작업은 현재 폴더의 .arena/ 안에서만 하며 프로젝트 파일은 건드리지 않습니다. 100명 기준 서브에이전트 호출 약 595회라 처음에는 --quick(91회)을 권합니다. 이 세션에서는 plan 명령과 저장소 테스트만 확인했고 실제 토너먼트는 아직 돌려 보지 않았습니다."},
     {"id":"t_mole","nm":"mole-manager","role":"Mac 진단 · 정리","ok":"11/26 신규 · 11/27 정리 실행 확인","src":"~/.claude/skills/mole-manager · Mole CLI mo 1.74.0 (Homebrew)","when":"\"맥 정리해줘\", \"용량 뭐가 차지해\", \"맥이 느려\", \"앱 지워줘\"","desc":"Mole(mo) CLI로 이 Mac의 상태를 읽고, 무엇이 지워지는지 미리 보여 준 뒤 결정을 사용자에게 넘깁니다. 터미널 없이 실행한 mo clean과 mo optimize는 확인 질문 없이 시작하고 지운 것을 되돌릴 수 없어서, 읽기 → --dry-run 미리보기 → 동의 → 실행 순서를 지킵니다. 앱 삭제 실행과 purge·설치 파일 선택은 명령만 건네고 사용자 터미널에서 합니다. purge는 폴더 이름으로 후보를 골라 자료 폴더가 섞일 수 있으므로 --yes를 쓰지 않습니다. scripts/mole_brief.py가 status · disk · apps · history · purge · installer · cleanlist 출력을 한국어 요약으로 바꿉니다. 2026-11-27에 미리보기와 동의를 거쳐 mo clean을 한 번 실행해 확인했습니다. mo optimize와 mo purge의 실제 실행은 아직 돌려 보지 않았습니다."},
+    {"id":"t_handlus","nm":"handlus","role":"내 브라우저 · 컴퓨터 프로그램 조작","ok":"12/01 설치 · 웹 읽기 확인","src":"plugins/cache/handlus/handlus/0.7.3 · handlus MCP (~/.claude.json, user 범위)","when":"요청에서 \"Handlus로\"처럼 Handlus를 직접 말했을 때만","desc":"로그인된 내 브라우저(Chrome·Edge·Whale)와 내 컴퓨터의 프로그램을 handlus MCP 도구로 조작합니다. 웹은 chrome_* 도구로 열기 → 읽기 → 클릭·입력 순서로 하고 마지막에 chrome_done을 부릅니다. 컴퓨터 프로그램은 Handlus 앱을 거치는 desktop_* 도구로 읽기 → 조작 → 다시 읽어 확인합니다. 플러그인 스킬은 handlus-browser · handlus-computer · recording-chrome-fake-cursor(가짜 커서가 보이는 화면 녹화) 3개입니다. CLAUDE.md 규칙(2026-12-02): 요청에서 Handlus를 직접 말했을 때만 쓰고, 그 밖의 브라우저·컴퓨터 조작은 다른 도구로 합니다. 로그인 화면이나 다른 계정이 나오면 추측하거나 로그인하지 않고 어느 브라우저에 로그인돼 있는지 묻습니다. 페이지 읽기와 탭 닫기는 이 배선도 게시 확인에서 써 봤고(12/01~12/02), desktop_* 도구는 아직 써 보지 않았습니다."},
     {"id":"t_hallmark","nm":"hallmark","role":"새 웹사이트 · 페이지 설계","ok":"2.0.0 · 설치","src":"~/.local/share/agent-skills/hallmark → Claude · Codex 링크","when":"새 웹 디자인, 또는 Hallmark를 명시한 redesign·audit","desc":"레이아웃·타이포·색·콘텐츠 위계를 정하고 브라우저 렌더와 sloplint로 점검합니다. 기존 디자인 수정에는 자동 적용하지 않으며, 사용자가 Hallmark를 명시할 때만 redesign·audit로 진입합니다. 기존 gstack 디자인 흐름과 용도를 나눕니다."},
     {"id":"t_remotion","nm":"remotion-best-practices","role":"React 영상 제작 · Studio 미리보기","ok":"4.0.539 · 설치","src":"~/.local/share/agent-skills/remotion-best-practices → Claude · Codex 링크","when":"Remotion 영상·자막·지도·렌더 작업","desc":"등록 스킬 1개가 제작·마크업·지도·멀티미디어·상호작용·Studio·렌더·자막·SaaS·문서·업그레이드의 11개 하위 REFERENCE로 연결됩니다. 영상 요청은 프로젝트 준비 후 Studio 미리보기부터 열고, MP4 내보내기 등 명시 요청이 있을 때 렌더합니다. 실제 프로젝트 의존성 설치는 제작 시 진행합니다."}
   ], extra:["pumasi (병렬 코딩 · codex와 겹침)","gstack-upgrade"]},
@@ -391,7 +392,8 @@ const NODES = {
     {id:"x_ppt", nm:"PowerPoint · LibreOffice", role:"덱 렌더", src:"/Applications", when:"lab-deck 미리보기", desc:"PowerPoint AppleScript로 PDF를 내보내고, -9074로 거부되면 LibreOffice 격리 프로필로 변환합니다."},
     {id:"x_codex", nm:"Codex CLI · GPT Pro 웹", role:"외부 모델", src:"codex CLI · 브라우저", when:"2차 진단, 외부 검토, 이미지", desc:"codex 플러그인과 pumasi가 Codex CLI를, insane-review가 GPT Pro 웹을 씁니다. trio는 scripts/astra.sh로 Codex CLI를 불러 교차 검토와 이미지 생성을 맡깁니다."},
     {id:"x_agy", nm:"Antigravity CLI (agy)", role:"대외 글 문장 (Neon)", src:"agy CLI · ~/.gemini/config/skills/trio 링크", when:"trio가 대외 글쓰기의 문장을 맡길 때", desc:"trio의 scripts/neon.sh가 Antigravity를 불러, Claude가 쓴 개요와 사실 목록으로 메일·소개글·보도자료·지원서 문장을 씁니다. 사실 목록 밖의 숫자·이름·날짜는 새로 만들지 않고 빈 곳은 [확인 필요]로 남기는 것이 규칙입니다."},
-    {id:"x_browser", nm:"실제 브라우저", role:"웹 QA · Studio 미리보기", src:"브라우저 · gstack · claude-in-chrome", when:"QA, 막힌 사이트, Remotion Studio", desc:"gstack browse와 insane-search의 Playwright가 실제 브라우저를 띄웁니다. Hallmark는 구현 화면을 검증하고 Remotion은 프로젝트의 Studio 미리보기를 브라우저에서 엽니다."},
+    {id:"x_browser", nm:"실제 브라우저", role:"웹 QA · Studio 미리보기", src:"브라우저 · gstack · claude-in-chrome", when:"QA, 막힌 사이트, Remotion Studio", desc:"gstack browse와 insane-search의 Playwright가 실제 브라우저를 띄웁니다. handlus는 로그인된 내 브라우저의 뒤쪽 탭에서 페이지를 열어 조작합니다. Hallmark는 구현 화면을 검증하고 Remotion은 프로젝트의 Studio 미리보기를 브라우저에서 엽니다."},
+    {id:"x_handlusapp", nm:"Handlus 앱 · 데스크톱 프로그램", role:"컴퓨터 프로그램 조작 엔진", warn:"1.9.15 · desktop 미시험", src:"/Applications/Handlus.app 1.9.15", when:"handlus의 desktop_* 도구가 엑셀·카카오톡·Finder 같은 프로그램을 다룰 때", desc:"Handlus 앱이 이 Mac에서 컴퓨터 조작 엔진을 돌리고, handlus MCP의 desktop_* 도구가 그 앱을 통해 프로그램 창을 읽고 조작합니다. 스킬 설명에 따르면 앱에서 허용을 누르고 macOS 손쉬운 사용에서 Handlus를 켜야 동작합니다. 앱 설치와 버전만 확인했고 이 연결은 아직 실행해 보지 않았습니다."},
     {id:"x_vault", nm:"중앙 키 볼트", role:"→ 프로젝트 .env", src:"tikeytaka", when:"키 전파", desc:"키를 한 곳에 두고 연결된 프로젝트 .env에 sync로 전파합니다."},
     {id:"x_notebooklm", nm:"NotebookLM 'Claude Memory'", role:"과거 맥락 기억", src:"notebooklm MCP", when:"과거 결정이 필요할 때, wrap up", desc:"이전 결정·작업 이력을 질문으로 골라 옵니다. 하루 50 질의 한도. 'wrap up' 하면 세션 요약을 소스로 추가합니다."},
     {"id":"x_supermemory","nm":"Supermemory MCP","role":"명시 요청한 기억 저장 · 조회","ok":"양쪽 OAuth 완료 · 연결 확인","src":"Claude · Codex MCP 등록 · Supermemory OAuth","when":"Supermemory에 저장·조회하라고 명시하고 계정·space를 정했을 때","desc":"Codex는 OAuth를 완료했고 MCP 도구 22개를 발견했습니다. Claude도 OAuth를 완료했고 claude mcp get supermemory에서 Connected를 확인했습니다. 재인증이 필요할 때는 claude mcp login supermemory를 사용합니다. 계정과 space를 확인해 요청한 기억만 저장·조회하며, 과거 맥락의 기본 조회는 기존 NotebookLM Claude Memory 규칙을 유지합니다."},
@@ -404,7 +406,7 @@ const NODES = {
 };
 
 const EDGES = [
-  ["h_claudemd","a_humanize"],["h_claudemd","t_hallmark"],["h_claudemd","t_arena"],["h_claudemd","t_mole"],["h_claudemd","t_remotion"],["h_claudemd","x_supermemory"],
+  ["h_claudemd","a_humanize"],["h_claudemd","t_hallmark"],["h_claudemd","t_arena"],["h_claudemd","t_mole"],["h_claudemd","t_handlus"],["t_handlus","x_browser"],["t_handlus","x_handlusapp"],["h_claudemd","t_remotion"],["h_claudemd","x_supermemory"],
   ["h_claudemd","x_openalex"],["h_claudemd","x_arxiv"],["h_claudemd","x_duckdb"],["h_claudemd","x_kordoc"],
   ["t_hallmark","x_browser"],["t_remotion","x_browser"],
   ["h_claudemd","a_research"],["h_claudemd","a_pipeline"],["h_claudemd","a_papersum"],["h_claudemd","a_labdeck"],["h_claudemd","a_gstackflow"],["h_claudemd","a_design"],["h_claudemd","a_askback"],["h_claudemd","a_proposal"],["h_claudemd","a_trio"],
@@ -486,6 +488,7 @@ const TASKS = [
   {id:"trio", label:"도구 셋 역할 분담 (trio)", tag:"2층", trig:"\"교차 검토 맡겨\", \"Astra한테 리뷰\", \"Neon한테 글 맡겨\", \"누구한테 맡길지 정해줘\"", note:"규칙 원본은 하나이고 세 도구가 링크로 같은 파일을 읽습니다. 규칙을 바꿀 때는 원본만 고칩니다.", nodes:["h_claudemd","a_trio","t_deident","x_codex","x_agy"], steps:[["담당 정하기","Opus가 일을 받아 담당을 정하고 한 줄로 밝힙니다. 사양이 확정된 구현은 Sonnet, 반복 실행은 Haiku, 긴 무인 작업은 Fable 서브에이전트에 맡깁니다."],["Astra 교차 검토 · 이미지","scripts/astra.sh review가 Codex를 읽기 전용으로 실행해 지적만 받습니다. 지적은 원문·코드에서 직접 확인한 뒤 수용과 기각을 나눠 보고합니다. 이미지는 astra.sh image로 만들고 직접 열어 확인합니다."],["Neon 대외 글쓰기","Claude가 목적·독자, 사실, 개요, 형식을 적은 개요 파일을 먼저 쓰고 scripts/neon.sh로 문장을 맡깁니다. 결과의 숫자·이름·날짜를 사실 목록과 한 줄씩 대조합니다."],["공통","맡긴 쪽이 실패하면 오류 원문을 알리고 Claude가 대신할지 묻습니다. 바깥 도구로 보내는 내용의 민감정보는 deident로 가립니다. 보고에는 담당별 산출물 경로를 적습니다."]]},
   {id:"arena", label:"답변 토너먼트 (/arena)", tag:"1층", trig:"\"답이 별로야, 다시 해줘\", /arena --quick <작업>", note:"설치와 plan 명령만 확인했고 실제 토너먼트 실행은 아직 하지 않았습니다. 서브에이전트 호출이 많아 처음에는 --quick을 권합니다.", nodes:["h_claudemd","t_arena"], steps:[["크기 확인","/arena plan으로 라운드 수와 서브에이전트 호출 수를 먼저 확인합니다(100명 595회, --quick 91회)."],["작업 파일","대화에서 안 보이는 맥락까지 .arena/task.md에 독립적으로 적고, 거절된 답이 있으면 baseline.md로 둡니다."],["토너먼트","각자 풀이 → 서로 공격 → 방어·수정 → 판정을 라운드마다 반복해 한 명만 남깁니다."],["결과","우승 답과 이긴 이유, 거절된 답과의 최종 비교를 보고합니다. 프로젝트 파일은 자동으로 바꾸지 않습니다."]]},
   {id:"mole", label:"Mac 진단 · 정리", tag:"1층", trig:"\"맥 정리해줘\", \"용량 뭐가 차지해\", \"맥이 느려\", \"앱 지워줘\"", note:"2026-11-27에 미리보기와 동의를 거쳐 mo clean을 한 번 실행해 확인했습니다. mo optimize의 실제 실행은 아직 시험하지 않았습니다. 지우는 명령은 동의를 받은 뒤에만 칩니다.", nodes:["h_claudemd","t_mole"], steps:[["읽기","mole_brief.py status · disk로 건강 점수, 메모리 압력, 디스크와 큰 항목을 먼저 봅니다. 여유 공간이 충분하면 정리가 필요 없다고 말합니다."],["미리보기","mo clean --dry-run, mo optimize --dry-run, mole_brief.py purge로 무엇이 바뀌는지 확인하고, 후회할 가능성이 낮은 순서로 묶어 요약합니다."],["동의 후 실행","동의를 받은 범위만 실행합니다. 앱 삭제 실행, purge·설치 파일 선택, 관리자 암호가 필요한 단계는 명령을 건네고 사용자 터미널에서 합니다."],["보고","mole_brief.py history로 지워진 양과 건너뛴 것을 확인해 보고합니다. Mole이 건너뛴 것을 손으로 지우지 않습니다."]]},
+  {id:"handlus", label:"내 브라우저 · 컴퓨터 조작 (Handlus)", tag:"1층", trig:"\"Handlus로 대시보드 설정 확인해 줘\", \"Handlus로 엑셀 켜 줘\"", note:"요청에서 Handlus를 직접 말했을 때만 씁니다(CLAUDE.md, 2026-12-02). 말하지 않은 브라우저·컴퓨터 조작은 다른 도구로 합니다.", nodes:["h_claudemd","t_handlus","x_browser","x_handlusapp"], steps:[["도구 불러오기","handlus MCP 도구는 처음에 이름만 올라와 있어 필요한 것을 먼저 불러옵니다. 브라우저가 여럿이면 chrome_list_browsers와 chrome_select_browser로 그 계정에 로그인된 브라우저를 고릅니다."],["웹 작업","chrome_navigate로 열고 chrome_get_web_content · chrome_read_page로 읽은 뒤 chrome_click_element · chrome_fill_or_select로 조작합니다. 페이지는 뒤쪽 탭에서 열려 보고 있던 탭은 그대로입니다."],["컴퓨터 프로그램","desktop_list로 조작이 켜져 있는지 본 뒤 desktop_snapshot으로 읽고 desktop_act로 조작하고 다시 읽어 확인합니다. 파일·코드·터미널 명령에는 쓰지 않습니다."],["마무리","로그인 화면이나 다른 계정이 나오면 추측하지 않고 묻습니다. 마지막 브라우저 단계로 chrome_done을 부르고, 확인하려고 연 탭은 닫습니다."]]},
   {id:"read", label:"링크 · 사이트 읽기", tag:"1층", trig:"URL을 주거나 레딧·유튜브·네이버 등 지정", nodes:["h_gptaku","t_search","x_browser"], steps:[
     ["gptaku-core 라우터","특정 URL·플랫폼 신호면 insane-search를 지정합니다. WebFetch가 실패하면 fetch_fallback 훅이 다시 안내합니다."],
     ["insane-search","사이트 WAF 프로필에 따라 yt-dlp → Jina Reader → 공개 API → curl_cffi → 모바일 URL → Playwright 실제 Chrome 순으로 시도합니다."]
